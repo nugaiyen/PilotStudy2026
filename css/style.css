@@ -262,6 +262,14 @@ body {
     margin-bottom: 6px;
 }
 
+.parcel-directory a {
+  display: inline-block; 
+  font-size: 14px;
+  color: #027ca9;
+  padding-top: 15px;
+  padding-left: 10px;
+}
+
 #parcel-count {
     color: #667085;
     font-size: 12px;
@@ -441,4 +449,79 @@ body {
 .maplibregl-ctrl-group {
     display: block;
 }
-/* End location 
+/* End location */
+
+
+/* TEAM CSS STARTS */
+
+.team-section {
+    width: 80%;
+    max-width: 1000px;
+    margin: 60px auto;
+    background-color: #fafdff;
+    
+}
+
+.team-section h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    
+}
+
+.team-member {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: rgba(255, 255, 255, 0.637);
+    align-items: center;
+    padding: 20px;
+    border-radius: 50px;
+    border: 1px solid #00648b14;
+    box-shadow: 0 4px 12px #00648b14;
+    border-radius: 16px;
+}
+
+.team-member img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.team-section h2{
+    color: #075985;
+}
+
+.team-member h3 {
+    font-size: 18px;
+    margin-top: 5px;
+    color: #075985;
+}
+
+.team-member p {
+    color: #075985;
+    font-size: 14px;
+}
+
+.team-links {
+    display: flex;
+    gap: 10px;
+  
+}
+
+.team-links a {
+    color: #287B72;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.team-links a:hover {
+    text-decoration: underline;
+}
