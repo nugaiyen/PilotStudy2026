@@ -62,6 +62,22 @@ body {
 
 }
 
+.nav-link {
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 7px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.nav-link:hover {
+    background-color: #ffffff18;
+}
+
 .dropdown-wrapper {
     position: relative;
 }
@@ -457,7 +473,7 @@ body {
 .team-section {
     width: 80%;
     max-width: 1000px;
-    margin: 60px auto;
+    margin: 100px auto;
     background-color: #fafdff;
     
 }
@@ -489,7 +505,7 @@ body {
 }
 
 .team-member img {
-    width: 100%;
+    width: 90%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 8px;
