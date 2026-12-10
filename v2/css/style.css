@@ -1,0 +1,612 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+#map {
+    flex: 1;
+    height: 100%;
+    width: 100%;
+    min-width: 0;
+    position: relative;
+
+}
+
+/* Navigation bar */
+.navbar {
+    height: 65px;
+    width: 100%;
+    background-color: #075985;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px 0 70px;
+    box-sizing: border-box;
+}
+
+.nav-title h1 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.nav-title p {
+    font-size: 12px;
+    margin: 5px 0 0;
+    color: #DCEAF2;
+}
+
+
+.nav-button button {
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 7px 20px;
+    border-radius: 20px;
+    transition: background-color 0.2s ease;
+}
+
+.nav-button button:hover {
+    background-color: #ffffff18;
+}
+
+.nav-button button.active {
+    background-color: #ffffff18;
+
+}
+
+.nav-link {
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 7px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.nav-link:hover {
+    background-color: #ffffff18;
+}
+
+.dropdown-wrapper {
+    position: relative;
+}
+
+.dropdown-popup {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    width: 260px;
+    padding: 15px;
+    background: white;
+    color: #333;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+}
+
+.dropdown-popup.show {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dropdown-popup h3 {
+    color: #075985;
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.dropdown-popup a {
+    color: #075985;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.dropdown-popup a:hover {
+    color: #d6a828;
+    text-decoration: underline;
+}
+
+/* End navigation bar */
+/* Main layout */
+.main-container {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 65px);
+}
+
+/* Sidebar */
+.main-container {
+    display: flex;
+    height: calc(100vh - 65px);
+}
+
+.container {
+    width: 320px;
+    flex-shrink: 0;
+    background-color: #F5F5F0;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+
+.container h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #163B5C;
+}
+
+.building-photo img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: #ddd;
+}
+
+.building-details {
+    margin-top: 20px;
+}
+
+.building-details h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.building-details p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.building-details a {
+    color: #075985;
+    font-size: 14px;
+    text-decoration: none;
+}
+/* End sidebar */
+
+/* Data page */ 
+.data-page .container {
+    width: 100%;
+    height: 100vh;
+    background-color: #F5F5F0;
+    padding: 25px;
+}
+
+/* just for display feel free to adjust this outlook? outlook? appearance? nah idk */
+/* resize sidebar */ /* resize sidebar */ /* resize sidebar */ /* resize sidebar */
+#sidebar {
+    position: relative;
+    width: 350px;
+    min-width: 220px;
+    max-width: 600px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+/* so you can drag it i mean the sizebar */
+#sidebar-resizer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 10;
+}
+
+/* show draggable edge on hover */
+#sidebar-resizer:hover {
+    background-color: #3440bc;
+}
+/* end resize sidebar */ /* end resize sidebar */ /* end resize sidebar */ /* end resize sidebar */
+
+
+
+/* Candidate property directory */
+.parcel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.parcel-header h3 {
+    margin-top: 0;
+}
+
+.parcel-header p {
+    margin-bottom: 15px;
+}
+ 
+/* Reset map */
+#reset-map {
+    white-space: nowrap;
+    cursor: pointer;
+    padding: 9px 10px;
+    background-color: #F5F5F0;
+    color: #075985;
+    border: 1px solid #DCE8DE;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+}
+
+#reset-map:hover {
+    background-color: #e9f0f4;
+    border-color: #075985;
+}
+
+#reset-map:active {
+    transform: scale(0.97);
+}
+
+#reset-map:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+/* End reset map */
+
+
+
+.parcel-directory {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #D7DFE5;
+}
+
+.parcel-directory h3 {
+    font-size: 17px;
+    color: #163B5C;
+    margin-bottom: 6px;
+}
+
+.parcel-directory a {
+  display: inline-block; 
+  font-size: 14px;
+  color: #027ca9;
+  padding-top: 15px;
+  padding-left: 10px;
+}
+
+#parcel-count {
+    color: #667085;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+#parcel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Individual property groups */
+
+.property-group {
+    background: #FFFFFF;
+    border: 1px solid #D7DFE5;
+    border-radius: 9px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.property-group:hover {
+    border-color: #80AFC6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.property-group summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 12px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.property-group summary::-webkit-details-marker {
+    display: none;
+}
+
+.property-group summary:hover {
+    background-color: #EDF5FA;
+}
+
+.property-group summary:focus-visible {
+    outline: 2px solid #075985;
+    outline-offset: -2px;
+}
+
+.property-title {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    color: #163B5C;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.property-count {
+    font-size: 11px;
+    color: #667085;
+    white-space: nowrap;
+}
+
+/* Expand/collapse indicator */
+.property-group summary::after {
+    content: "⌄";
+    font-size: 18px;
+    color: #667085;
+    transition: transform 0.2s;
+}
+
+.property-group[open] summary::after {
+    transform: rotate(180deg);
+}
+
+/* Individual parcel buttons */
+.property-units {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border-top: 1px solid #E5E7EB;
+}
+
+.parcel-item {
+    width: 100%;
+    display: block;
+    text-align: left;
+    padding: 10px 12px;
+    background: #F6F8FA;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.parcel-item strong {
+    display: block;
+    font-size: 13px;
+    color: #163B5C;
+    margin-bottom: 5px;
+}
+
+.parcel-item small {
+    display: block;
+    font-size: 11px;
+    color: #667085;
+}
+
+.parcel-item:hover {
+    background-color: #fffbf0;
+    border-color: #d6a828;
+}
+
+.parcel-item:focus-visible {
+    outline: 2px solid #075985;
+    outline-offset: 2px;
+}
+
+.parcel-item.selected {
+    background-color: #fff5e5;
+    border: 2px solid #d6a828;
+}
+/* End candidate property directory */
+
+
+
+/* Building photograph placeholder */
+.photo-placeholder {
+    width: 100%;
+    min-height: 190px;
+    padding: 22px;
+    background-color: #E8EDF0;
+    border: 1px dashed #B7C7D1;
+    border-radius: 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    text-align: center;
+    color: #536675;
+}
+
+.photo-placeholder[hidden] {
+    display: none;
+}
+
+.photo-icon {
+    font-size: 32px;
+    color: #7892A4;
+}
+
+.photo-placeholder strong {
+    font-size: 14px;
+    color: #163B5C;
+}
+
+.photo-placeholder p {
+    font-size: 12px;
+    line-height: 1.5;
+    max-width: 220px;
+}
+/* End building photograph placeholder */
+
+
+/* Location */
+.maplibregl-ctrl-top-right {
+    display: block;
+    z-index: 10;
+}
+
+.maplibregl-ctrl-group {
+    display: block;
+}
+/* End location */
+
+
+/* TEAM CSS STARTS */
+
+.team-section {
+    width: 80%;
+    max-width: 1000px;
+    margin: 100px auto;
+    background-color: #fafdff;
+    
+}
+
+.team-section h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    
+}
+
+.team-member {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: rgba(255, 255, 255, 0.637);
+    align-items: center;
+    padding: 20px;
+    border-radius: 50px;
+    border: 1px solid #00648b14;
+    box-shadow: 0 4px 12px #00648b14;
+    border-radius: 16px;
+}
+
+.team-member img {
+    width: 90%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.team-section h2{
+    color: #075985;
+}
+
+.team-member h3 {
+    font-size: 18px;
+    margin-top: 5px;
+    color: #075985;
+}
+
+.team-member p {
+    color: #075985;
+    font-size: 14px;
+}
+
+.team-links {
+    display: flex;
+    gap: 10px;
+  
+}
+
+.team-links a {
+    color: #287B72;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.team-links a:hover {
+    text-decoration: underline;
+}
+
+        #menu {
+        background: #fff;
+        position: absolute;
+        z-index: 1;
+        top: 10px;
+        right: 10px;
+        border-radius: 3px;
+        width: 200px;
+        border: 1px solid rgba(0, 0, 0, 0.4);
+        font-family: 'Open Sans', sans-serif;
+    }
+
+    #menu a {
+        font-size: 13px;
+        color: #404040;
+        display: block;
+        margin: 0;
+        padding: 0;
+        padding: 10px;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+        text-align: center;
+    }
+
+    #menu a:last-child {
+        border: none;
+    }
+
+    #menu a:hover {
+        background-color: #f8f8f8;
+        color: #404040;
+    }
+
+    #menu a.active {
+        background-color: #3887be;
+        color: #ffffff;
+    }
+
+    #menu a.active:hover {
+        background: #3074a4;
+    }
+.maplibregl-popup {
+        max-width: 400px;
+        font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
+    }
+    .legend {
+    background-color: #fff;
+    border-radius: 3px;
+    bottom: 30px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
+    padding: 10px;
+    position: absolute;
+    right: 10px;
+    z-index: 1;
+}
+
+.legend h4 {
+    margin: 0 0 10px;
+}
+
+.legend div span {
+    border-radius: 50%;
+    display: inline-block;
+    height: 10px;
+    margin-right: 5px;
+    width: 10px;
+}
