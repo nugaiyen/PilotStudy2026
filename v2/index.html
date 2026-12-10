@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>PilotProjectStudy2026</title>
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no">
+
+    <!-- MapLibre CSS-->
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.21.0/dist/maplibre-gl.css" />
+    
+    <!-- this would link to our own css file lets do seperately -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+<style>
+    .maplibregl-popup {
+        max-width: 400px;
+        font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
+    }
+</style>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-title">
+            <h1>Pierce County Pilot Study</h1>
+            <p>Residential Building Identification</p>
+        </div>
+
+
+            <div class="nav-button">
+                <div class="dropdown-wrapper">
+                    <button type="button" id="data-btn">Data Sources</button>
+                    <div id="data-popup" class="dropdown-popup">
+                        <h3>Datasets Used</h3>
+                        <a href="https://gisdata-piercecowa.opendata.arcgis.com/datasets/piercecowa::tax-parcels/explore?location=47.068072%2C-122.155081%2C0.00" target="_blank">Pierce County Parcels</a>
+                        <a href="https://www.piercecountywa.gov/736/Data-Downloads" target="_blank">Property Information (improvement builtas)</a>
+                    </div>
+                </div>
+            </div>
+  
+    </header> <!-- end nav bar -->
+    
+
+    <div class="main-container">
+        <!-- Left building information panel -->
+        <aside class="container" id="sidebar">
+
+            <h2>Building Information</h2>
+
+
+        <!--
+            PROPERTY STREET VIEW
+            
+            Initially displays placeholder text and icon
+            When a parcel is selected, the street view image is displayed
+        -->
+            <div class="building-details">
+                <h3>Property Address</h3>
+                <p id="address">Select a building on the map or from the list to view its details.</p>
+
+                <div id="parcel-details" hidden>
+                    <p>Parcel Number: <span id="selected-parcel-number"></span></p>
+                    <p>Landuse Description: <span id="selected-landuse"></span></p>
+                    <p>Business Name: <span id="selected-business"></span></p>
+                    <p>Units: <span id="selected-units"></span></p>
+                    <p>BuiltAs Description: <span id="builtAs-desc"></span></p>
+                    <p>BuiltAs sqft: <span id="selected-sqft"></span></p>
+                    <!-- add: HVAC info appears when parcel being select -->
+                    <p>HVAC Description: <span id="selected-hvac"></span></p>
+                </div>
+
+                <a id="google-maps-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden>
+                    View on Google Maps
+                </a>
+            </div>
+
+        <!--
+            CANDIDATE PROPERTY DIRECTORY
+            
+            Displays a list of candidate properties in the sidebar
+            The list is populated from the GeoJSON data file
+            
+            Users can expand an address group, hove to highlight
+            a property, and click to select it on the map
+        -->
+        <div class="parcel-directory">
+
+            <div class="parcel-header">
+                <button id="reset-map">Reset Location</button>
+            </div>
+            <div id="state-legend" class="legend">
+            <h4>Community Impact Index</h4>
+    <div><span style="background-color: #048627"></span>0.6 ~</div>
+    <div><span style="background-color: #99f34eab"></span>0.4 ~ 0.6</div>
+    <div><span style="background-color: #f7e9e986"></span>0 ~ 0.4</div>
+    <div><span style="background-color: rgba(247, 132, 24, 0.83)"></span>-0.4 ~ 0</div>
+    <div><span style="background-color: #a4060680"></span>-0.8 ~ -0.4</div>
+ <br>
+ <h4>Apartment: Number of Units</h4>
+    <div><span style="background-color: #140101"></span>21 ~ </div>
+    <div><span style="background-color: #f4650c"></span>11 ~ 20</div>
+    <div><span style="background-color: #140cf4"></span>6 ~ 10</div>
+    <div><span style="background-color: #817fcb"></span>1 ~ 5</div>
+</div>
+
+            <div id="sidebar-resizer"></div>
+
+            <a href="https://nugaiyen.github.io/PilotStudy2026/team" target="_blank">Meet the Project Team</a>
+
+        </aside>
+        <!-- End left building information panel -->
+        <nav id="menu"></nav>
+        <!-- Map -->
+        <div id="map">
+             <button class="reset-map" style = "position: absolute" ;>Reset Location</button>
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- this would link to our js functions -->
+    <script type="module", src="js/main.js"></script>
+
+
+</body>
+</html>
